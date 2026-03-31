@@ -11,7 +11,7 @@ class ProduitDetailPage extends StatelessWidget {
       backgroundColor: Colors.grey[100],
       body: CustomScrollView(
         slivers: [
-          // AppBar avec image en arrière-plan
+          
           SliverAppBar(
             expandedHeight: 320,
             pinned: true,
