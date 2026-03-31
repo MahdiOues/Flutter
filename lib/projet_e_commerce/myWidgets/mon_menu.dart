@@ -25,7 +25,9 @@ class _MyWidgetState extends State<MonMenu> {
           ListTile(
             leading: Icon(Icons.home),
             title: Text("Acceuil"),
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, 'home');
+            },
           ),
           ListTile(
             leading: Icon(Icons.list),
@@ -45,13 +47,15 @@ class _MyWidgetState extends State<MonMenu> {
             leading: Icon(Icons.favorite),
             title: Text("Favoris"),
             onTap: () {
-              Navigator.pushNamed(context, 'listProduit');
+              Navigator.pushNamed(context, 'favorites');
             },
           ),
           ListTile(
             leading: Icon(Icons.verified_user),
             title: Text("profile"),
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, 'profile');
+            },
           ),
         ],
       ),
