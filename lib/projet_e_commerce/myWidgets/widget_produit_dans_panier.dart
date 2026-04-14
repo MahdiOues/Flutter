@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:projet1/app_e_commerce/model/mbj_class_produit_panier.dart';
+import 'package:projet/projet_e_commerce/model/class_produit_panier.dart';
 
 class WidgetProduitPanier extends StatefulWidget {
   final ProduitPanier produitPanier;
-    WidgetProduitPanier(
-      {required this.produitPanier});
+  WidgetProduitPanier({required this.produitPanier});
 
   @override
   State<WidgetProduitPanier> createState() => _WidgetProduitPanierState();
@@ -13,7 +12,8 @@ class WidgetProduitPanier extends StatefulWidget {
 class _WidgetProduitPanierState extends State<WidgetProduitPanier> {
   @override
   Widget build(BuildContext context) {
-    double subtotal = widget.produitPanier.price * widget.produitPanier.quantite;
+    double subtotal =
+        widget.produitPanier.price * widget.produitPanier.quantite;
 
     return Container(
       height: 165.0,
@@ -53,7 +53,9 @@ class _WidgetProduitPanierState extends State<WidgetProduitPanier> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontWeight: FontWeight.w600, fontSize: 15.0),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15.0,
+                          ),
                         ),
                       ),
                       Material(
@@ -81,24 +83,28 @@ class _WidgetProduitPanierState extends State<WidgetProduitPanier> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       const Text("Price:"),
-                      const SizedBox(
-                        width: 65,
+                      const SizedBox(width: 65),
+                      Text(
+                        widget.produitPanier.price.toString(),
+                        style: const TextStyle(
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
-                      Text(widget.produitPanier.price.toString(),
-                          style: const TextStyle(
-                              fontSize: 16.0, fontWeight: FontWeight.w400)),
                     ],
                   ),
                   //3eme ligne
                   Row(
                     children: [
                       const Text("Sub total:"),
-                      const SizedBox(
-                        width: 35,
+                      const SizedBox(width: 35),
+                      Text(
+                        subtotal.toStringAsFixed(3).toString(),
+                        style: const TextStyle(
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
-                      Text(subtotal.toStringAsFixed(3).toString(),
-                          style: const TextStyle(
-                              fontSize: 16.0, fontWeight: FontWeight.w400)),
                     ],
                   ),
                   Row(
@@ -138,7 +144,11 @@ class _WidgetProduitPanierState extends State<WidgetProduitPanier> {
                             color: Colors.red,
                             size: 26,
                           ),
-                          onTap: () {},
+                          onTap: () {
+                            setState(() {
+                              widget.produitPanier.quantite++;
+                            });
+                          },
                         ),
                       ),
                     ],

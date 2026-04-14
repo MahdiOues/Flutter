@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:projet/projet_e_commerce/model/class_produit_panier.dart';
+import 'package:provider/provider.dart';
 import 'package:projet/projet_e_commerce/model/class_produit.dart';
+import 'package:projet/projet_e_commerce/provider/cart_provider.dart';
 
 class ProduitDetailPage extends StatelessWidget {
   final Produit produit;
+
   const ProduitDetailPage({super.key, required this.produit});
 
   @override
   Widget build(BuildContext context) {
+    final monpanier = Provider.of<PanierProvider>(context, listen: false);
+
     return Scaffold(
       backgroundColor: Colors.grey[100],
       body: CustomScrollView(
         slivers: [
-          
           SliverAppBar(
             expandedHeight: 320,
             pinned: true,
@@ -28,7 +33,6 @@ class ProduitDetailPage extends StatelessWidget {
                       child: Icon(Icons.image_not_supported, size: 80),
                     ),
                   ),
-                  // Badge catégorie
                   Positioned(
                     top: 16,
                     right: 16,
@@ -47,8 +51,6 @@ class ProduitDetailPage extends StatelessWidget {
               ),
             ),
           ),
-
-          // Contenu détail
           SliverToBoxAdapter(
             child: Container(
               decoration: const BoxDecoration(
@@ -59,7 +61,6 @@ class ProduitDetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Titre + Prix
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -83,10 +84,7 @@ class ProduitDetailPage extends StatelessWidget {
                       ),
                     ],
                   ),
-
                   const SizedBox(height: 8),
-
-                  // Marque
                   if (produit.brand.isNotEmpty)
                     Text(
                       produit.brand,
@@ -96,16 +94,10 @@ class ProduitDetailPage extends StatelessWidget {
                         fontStyle: FontStyle.italic,
                       ),
                     ),
-
                   const Divider(height: 28),
-
-                  // Description
                   const Text(
                     'Description',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -116,27 +108,33 @@ class ProduitDetailPage extends StatelessWidget {
                       height: 1.5,
                     ),
                   ),
-
                   const Divider(height: 28),
-
-                  // Informations produit
                   const Text(
                     'Informations',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 12),
-                  _infoRow(Icons.category_outlined, 'Catégorie', produit.produitCategoryName),
-                  _infoRow(Icons.branding_watermark_outlined, 'Marque', produit.brand.isEmpty ? 'N/A' : produit.brand),
                   _infoRow(
-                    produit.quantity > 0 ? Icons.check_circle_outline : Icons.cancel_outlined,
-                    'Stock',
-                    produit.quantity > 0 ? '${produit.quantity} disponibles' : 'Rupture de stock',
-                    valueColor: produit.quantity > 0 ? Colors.green : Colors.red,
+                    Icons.category_outlined,
+                    'Catégorie',
+                    produit.produitCategoryName,
                   ),
-
+                  _infoRow(
+                    Icons.branding_watermark_outlined,
+                    'Marque',
+                    produit.brand.isEmpty ? 'N/A' : produit.brand,
+                  ),
+                  _infoRow(
+                    produit.quantity > 0
+                        ? Icons.check_circle_outline
+                        : Icons.cancel_outlined,
+                    'Stock',
+                    produit.quantity > 0
+                        ? '${produit.quantity} disponibles'
+                        : 'Rupture de stock',
+                    valueColor:
+                        produit.quantity > 0 ? Colors.green : Colors.red,
+                  ),
                   const SizedBox(height: 32),
                 ],
               ),
@@ -144,10 +142,26 @@ class ProduitDetailPage extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ElevatedButton(
+          onPressed: () {
+            monpanier.ajouterProduit(
+              ProduitPanier(id: produit.id, title: produit.title, description: produit.description, price: produit.price, imageUrl: produit.imageUrl, quantite: produit.quantity),
+            );
+          },
+          child: const Text("Add to Cart"),
+        ),
+      ),
     );
   }
 
-  Widget _infoRow(IconData icon, String label, String value, {Color? valueColor}) {
+  Widget _infoRow(
+    IconData icon,
+    String label,
+    String value, {
+    Color? valueColor,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
